@@ -56,9 +56,10 @@ class Settings(BaseSettings):
     CACHE_TTL: int = 3600  # 1 hour default cache TTL
     
     # Qdrant (Vector Database)
-    QDRANT_URL: str = "http://localhost:6333"
-    QDRANT_API_KEY: Optional[str] = None
+    QDRANT_URL: str = "https://58a68741-7db0-4b30-a2a9-8c3bf541e43b.sa-east-1-0.aws.cloud.qdrant.io"
+    QDRANT_API_KEY: Optional[str] = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIiwic3ViamVjdCI6ImFwaS1rZXk6MmFmMDQ3ZjAtMTFlZC00YWQ5LTk2NTktZTBkZjJhMTE0ZTdmIn0.FZbH3YhEbR1bN-hsMIpfnd0FP_sv3MlABZsjqZfg5PY"
     VECTOR_SIZE: int = 384  # all-MiniLM-L6-v2 embedding size
+    COLLECTION_NAME: str = "document_chunks"  # Qdrant collection name
     
     # LLM Configuration
     GROQ_API_KEY: Optional[str] = None  # Free Groq API

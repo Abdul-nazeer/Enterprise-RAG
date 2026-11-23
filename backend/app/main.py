@@ -20,6 +20,7 @@ from app.core.config import get_settings
 from app.core.exceptions import BaseAppException
 from app.db.base import close_db, init_db
 from app.db.redis import init_redis, close_redis
+from app.db.qdrant import init_qdrant, close_qdrant
 from app.api.routes import auth, sessions, documents
 
 settings = get_settings()
@@ -53,10 +54,16 @@ async def lifespan(app: FastAPI):
     await init_redis()
     print("✅ Redis connection pool initialized")
     
+    await init_qdrant()
+    print("✅ Qdrant vector database initialized")
+    
     yield
     
     # Shutdown
     print("🛑 Shutting down...")
+    
+    await close_qdrant()
+    print("✅ Qdrant connections closed")
     
     await close_db()
     print("✅ Database connections closed")
